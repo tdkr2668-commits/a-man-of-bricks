@@ -211,8 +211,17 @@ main{padding:24px 0 48px}
 .dg-sbox input{width:100%;height:54px;padding:0 16px 0 48px;font-size:17px;border:0;border-radius:8px;background:#fff;color:#17181a;box-shadow:0 3px 0 #8a0d0b}
 .dg-sbox svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#62646b}
 .dg-sbox input:focus{outline:3px solid var(--dg-yel);outline-offset:0}
-.dg-stats{display:flex;flex-wrap:wrap;gap:6px 26px;margin:16px 0 0;padding:0;list-style:none;font-size:15px}
-.dg-stats b{font-size:22px;font-weight:700;margin-right:4px}
+.dg-stats{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;font-size:15px}
+.dg-stats b{font-size:22px;font-weight:700;margin-right:5px}
+.dg-stats button{display:inline-flex;align-items:baseline;min-height:44px;padding:6px 14px;border:1px solid rgba(255,255,255,.45);border-radius:8px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.dg-stats button:hover{background:rgba(255,255,255,.22)}
+.dg-stats button[aria-pressed=true]{background:#fff;color:var(--red-d);border-color:#fff}
+.dg-stats span{padding:6px 8px}
+.dg-head{margin:0 0 14px;font-size:20px;font-weight:700}
+.dg-head small{font-size:14px;font-weight:400;color:var(--mute);margin-left:8px}
+.dg-head[hidden]{display:none}
+.dg-chips[hidden],.dg-more[hidden]{display:none}
+.dg-head{scroll-margin-top:200px}
 .dg-bar{position:sticky;top:64px;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
 .dg-chips{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;max-width:1200px;margin:0 auto;scrollbar-width:thin}
 .dg-chip{flex:none;height:36px;padding:0 13px;border:1px solid var(--line2);border-radius:18px;background:var(--surface);cursor:pointer;font-size:14px;font-weight:500;white-space:nowrap}
@@ -303,12 +312,12 @@ body.dg-on .hero,body.dg-on #cats,body.dg-on main{display:none}
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
     <input id="dgQ" type="search" placeholder="세트 이름이나 번호로 찾기 (예: 75192, Falcon)" aria-label="도감 세트 검색" autocomplete="off">
   </div>
-  <ul class="dg-stats">
-    <li><b id="dgAll">–</b>세트</li>
-    <li><b id="dgOwn">0</b>보유</li>
-    <li><b id="dgWish">0</b>위시</li>
-    <li><b id="dgParts">0</b>보유 부품</li>
-  </ul>
+  <div class="dg-stats" id="dgStats" role="group" aria-label="모아 보기">
+    <button type="button" data-v="all" aria-pressed="true"><b id="dgAll">–</b>전체 세트</button>
+    <button type="button" data-v="own" aria-pressed="false"><b id="dgOwn">0</b>보유</button>
+    <button type="button" data-v="wish" aria-pressed="false"><b id="dgWish">0</b>위시</button>
+    <span><b id="dgParts">0</b>보유 부품</span>
+  </div>
 </div></div>
 <div class="dg-bar">
   <div class="dg-chips" id="dgThemes" role="group" aria-label="도감 테마"></div>
@@ -326,6 +335,7 @@ body.dg-on .hero,body.dg-on #cats,body.dg-on main{display:none}
   </div>
 </div>
 <div class="wrap dg-main">
+  <h2 class="dg-head" id="dgHead" hidden></h2>
   <div id="dgGrid" class="dg-grid" aria-live="polite"></div>
   <div id="dgStatus" class="dg-empty">도감 데이터를 불러오는 중…</div>
   <button type="button" class="dg-more" id="dgMore" hidden>더 보기</button>
@@ -733,6 +743,8 @@ function apply(){
   else if(so==="name")list.sort((a,b)=>a[1].localeCompare(b[1]));
   else list.sort((a,b)=>b[2]-a[2]||numCmp(b[0],a[0]));
   $("dgCount").textContent=`${list.length.toLocaleString()}개 세트`;
+  const hd=$("dgHead");hd.hidden=st.view==="all";
+  if(st.view!=="all"){let pp=0;list.forEach(r=>pp+=r[4]);hd.textContent=st.view==="own"?"내가 가진 세트":"갖고 싶은 세트";const sm=document.createElement("small");sm.textContent=`${list.length.toLocaleString()}개 · 부품 ${pp.toLocaleString()}개`;hd.append(sm)}
   $("dgGrid").innerHTML="";shown=0;more();
   $("dgStatus").hidden=!!list.length;
   if(!list.length)$("dgStatus").textContent=st.view==="all"?"조건에 맞는 세트가 없어요.":(st.view==="own"?"아직 보유로 표시한 세트가 없어요. 세트를 눌러 보유를 표시해 보세요.":"아직 위시로 표시한 세트가 없어요.");
@@ -809,7 +821,14 @@ function route(){
 $("dgQ").addEventListener("input",e=>{st.q=e.target.value;clearTimeout(route.t);route.t=setTimeout(()=>loaded&&apply(),150)});
 $("dgThemes").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;st.theme=+b.dataset.t;st.sub=0;chips();apply()});
 $("dgSubs").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;st.sub=+b.dataset.s;chips();apply()});
-$("dgSeg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;st.view=b.dataset.v;$("dgSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(loaded)apply()});
+function setView(v,reset){
+  st.view=v;
+  if(reset&&v!=="all"){st.theme=0;st.sub=0;st.era="";st.q="";$("dgQ").value="";$("dgEra").value="";chips()}
+  document.querySelectorAll("#dgSeg [data-v],#dgStats [data-v]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));
+  if(loaded)apply();
+}
+$("dgSeg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)setView(b.dataset.v)});
+$("dgStats").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;setView(b.dataset.v,true);const t=$("dgHead").hidden?$("dgGrid"):$("dgHead");if(st.view!=="all")t.scrollIntoView({block:"start"})});
 $("dgEra").addEventListener("change",e=>{st.era=e.target.value;apply()});
 $("dgSort").addEventListener("change",e=>{st.sort=e.target.value;apply()});
 $("dgGear").addEventListener("change",e=>{st.gear=e.target.checked;if(!st.gear&&TH[st.theme]&&HIDE.has(TH[st.theme].n)){st.theme=0;st.sub=0}chips();apply()});
