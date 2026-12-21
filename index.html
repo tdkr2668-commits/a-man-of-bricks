@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A man of bricks</title>
+<meta name="claude:search" content="레고 새 제품 공식가와 중고 시세를 비교하는 검색 페이지에, 역대 레고 세트 약 2만 9천 개를 테마와 출시 연도별로 둘러보는 레고 도감이 함께 들어 있다. 제품을 검색하고 구매처와 중고 거래 사이트로 이동하며, 도감에서는 세트 사진, 부품 수, 미니피규어 목록을 보고 보유와 위시를 표시한다. 흰 바탕에 레고 빨강 포인트의 카드 격자 형태다.">
 <meta name="description" content="레고 새 제품 공식가와 중고 시세를 한 곳에서 비교하는 레고 전문 검색 페이지">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Black+Han+Sans&family=Do+Hyeon&family=Gaegu:wght@700&family=Gugi&family=Jua&family=Lilita+One&family=Noto+Serif+KR:wght@700&family=Song+Myung&display=swap">
@@ -198,12 +199,86 @@ main{padding:24px 0 48px}
 .totop{position:fixed;right:16px;bottom:16px;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:52px;height:52px;border:0;border-radius:50%;background:var(--red);color:#fff;font-size:11px;font-weight:700;letter-spacing:.3px;cursor:pointer}.totop.on{display:flex}.totop svg{display:block}.totop:hover{background:var(--red-d)}
 .cheapb{display:inline-block;align-self:flex-start;margin-top:6px;padding:2px 8px;border-radius:4px;background:#e6f4ea;color:#00692a;font-size:12px;font-weight:700}
 .shop{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.shop summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:40px;font-size:14px;font-weight:700;color:var(--ink)}.shop summary::-webkit-details-marker{display:none}.shop summary::after{content:"▾";font-size:16px;color:var(--mute);transition:none}.shop[open] summary::after{content:"▴"}.shop .grp:first-of-type{margin-top:4px}
+/* 레고 도감 */
+#dogam{--dg-yel:#f5c518;padding-bottom:40px}
+#dogam[hidden]{display:none}
+#dogam *{min-width:0}
+.dg-hero{background:var(--red);color:#fff;padding:28px 0 24px;background-image:radial-gradient(circle at 18px 18px,rgba(255,255,255,.09) 0 9px,transparent 10px);background-size:36px 36px}
+.dg-hero h1{margin:0 0 6px;font:400 clamp(32px,6vw,46px)/1.05 "Black Han Sans","Noto Sans KR",sans-serif;letter-spacing:-.5px}
+.dg-hero p{margin:0 0 18px;opacity:.92;max-width:640px}
+.dg-back{display:inline-block;margin-bottom:12px;color:#fff;font-size:14px;font-weight:500}
+.dg-sbox{position:relative;max-width:720px}
+.dg-sbox input{width:100%;height:54px;padding:0 16px 0 48px;font-size:17px;border:0;border-radius:8px;background:#fff;color:#17181a;box-shadow:0 3px 0 #8a0d0b}
+.dg-sbox svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#62646b}
+.dg-sbox input:focus{outline:3px solid var(--dg-yel);outline-offset:0}
+.dg-stats{display:flex;flex-wrap:wrap;gap:6px 26px;margin:16px 0 0;padding:0;list-style:none;font-size:15px}
+.dg-stats b{font-size:22px;font-weight:700;margin-right:4px}
+.dg-bar{position:sticky;top:64px;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+.dg-chips{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;max-width:1200px;margin:0 auto;scrollbar-width:thin}
+.dg-chip{flex:none;height:36px;padding:0 13px;border:1px solid var(--line2);border-radius:18px;background:var(--surface);cursor:pointer;font-size:14px;font-weight:500;white-space:nowrap}
+.dg-chip small{color:var(--mute);font-weight:400;margin-left:4px;font-size:12px}
+.dg-chip:hover{border-color:var(--ink)}
+.dg-chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dg-chip[aria-pressed=true] small{color:inherit;opacity:.7}
+.dg-subs{border-top:1px solid var(--line)}
+.dg-subs .dg-chip{height:32px;font-size:13px}
+.dg-ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:0 20px 10px;max-width:1200px;margin:0 auto}
+.dg-ctl select{height:40px;padding:0 10px;border:1px solid var(--line2);border-radius:8px;background:var(--surface);font-size:16px}
+.dg-seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.dg-seg button{height:38px;padding:0 12px;border:0;background:var(--surface);cursor:pointer;font-size:14px;font-weight:500}
+.dg-seg button+button{border-left:1px solid var(--line2)}
+.dg-seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.dg-ctl label{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);cursor:pointer;min-height:40px}
+.dg-ctl label input{width:18px;height:18px;accent-color:var(--red)}
+.dg-count{margin-left:auto;font-size:14px;color:var(--mute)}
+.dg-main{padding-top:20px}
+.dg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px}
+.dg-card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;padding:0}
+.dg-card:hover{border-color:var(--line2);box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.dg-pic{aspect-ratio:1;background:#fff;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.dg-pic img{width:88%;height:88%;object-fit:contain}
+.dg-nop{display:grid;place-items:center;width:100%;height:100%;background:#f0f0f2;color:var(--mute);font-size:12px;gap:4px;align-content:center}
+.dg-nop svg{opacity:.45}
+.dg-meta{padding:9px 11px 11px;display:flex;flex-direction:column;gap:2px;flex:1}
+.dg-num{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.dg-nm{font-size:14px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dg-sub{font-size:12px;color:var(--mute);margin-top:auto;padding-top:4px}
+.dg-tag{position:absolute;top:8px;left:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px}
+.dg-tag.own{background:var(--red);color:#fff}
+.dg-tag.wish{background:var(--dg-yel);color:#17181a}
+.dg-soon{position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;background:var(--ink);color:#fff}
+.dg-more{display:block;margin:22px auto 0;height:46px;padding:0 26px;border:2px solid var(--ink);border-radius:8px;background:var(--surface);font-weight:700;cursor:pointer}
+.dg-empty{padding:60px 0;text-align:center;color:var(--mute)}
+.dg-foot{margin-top:24px;font-size:13px;color:var(--mute)}
+#dgDlg{border:0;border-radius:14px;padding:0;width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--surface);color:var(--ink)}
+#dgDlg::backdrop{background:rgba(0,0,0,.5)}
+.dg-dg{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.dg-dg .dg-pic{border:0;border-right:1px solid var(--line)}
+.dg-body{padding:20px 22px 22px}
+.dg-body h2{margin:2px 0 8px;font-size:22px;line-height:1.25}
+.dg-facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0;font-size:14px}
+.dg-facts dt{color:var(--mute)}.dg-facts dd{margin:0}
+.dg-acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.dg-acts button{height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:8px;background:var(--surface);font-weight:700;cursor:pointer}
+.dg-acts .o[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.dg-acts .w[aria-pressed=true]{background:var(--dg-yel);border-color:var(--dg-yel);color:#17181a}
+.dg-links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.dg-links a{color:var(--red-d);font-weight:500}
+.dg-figs{margin:16px 0 0;padding:0;list-style:none;font-size:14px;border-top:1px solid var(--line)}
+.dg-figs li{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.dg-figs li span:first-child{flex:1}
+.dg-figs .q{color:var(--mute);font-variant-numeric:tabular-nums}
+.dg-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:22px;background:var(--bg);font-size:22px;cursor:pointer;z-index:2}
+body.dg-on .hero,body.dg-on #cats,body.dg-on main{display:none}
+@media (max-width:560px){.nav a[href="#dogam"]{display:inline-block}}
+@media (max-width:480px){.nav{display:flex}.nav a:not([href="#dogam"]){display:none}.nav a[href="#dogam"]{padding:6px 8px;font-size:13px}}
+@media(max-width:600px){.dg-dg{grid-template-columns:1fr}.dg-dg .dg-pic{border-right:0;border-bottom:1px solid var(--line);aspect-ratio:auto;height:260px}.dg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dg-count{margin-left:0;width:100%}.dg-bar{top:0;position:static}}
 </style>
 </head>
 <body>
 <a class="skip" href="#grid">본문으로 건너뛰기</a>
 <header class="site"><div class="wrap"><a class="brand" href="#top"><img src="data:image/png;base64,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" width="38" height="38" alt="" class="logo"><span class="wm" aria-label="A man of bricks"><span class="w1" aria-hidden="true"><b>A</b> man</span><span class="w2" aria-hidden="true">of <i>bricks</i></span></span><span class="fk">for Korean</span><svg class="tg" viewBox="0 0 36 26" width="34" height="24" role="img" aria-label="태극기"><g transform="rotate(-6 18 13)"><rect x="1" y="1" width="34" height="24" rx="5" fill="#fff" stroke="#d9dce1" stroke-width="1.2"/><circle cx="18" cy="13" r="5.6" fill="#0047a0"/><path d="M12.4 13a5.6 5.6 0 0 1 11.2 0a2.8 2.8 0 0 1-5.6 0a2.8 2.8 0 0 0-5.6 0z" fill="#cd2e3a"/><g transform="translate(7 7) rotate(-35)" fill="#111"><rect x="-3" y="-3.0" width="6" height="1.2"/><rect x="-3" y="-0.7999999999999998" width="6" height="1.2"/><rect x="-3" y="1.4000000000000004" width="6" height="1.2"/></g><g transform="translate(29 7) rotate(35)" fill="#111"><rect x="-3" y="-3.0" width="2.4" height="1.2"/><rect x=".6" y="-3.0" width="2.4" height="1.2"/><rect x="-3" y="-0.7999999999999998" width="6" height="1.2"/><rect x="-3" y="1.4000000000000004" width="2.4" height="1.2"/><rect x=".6" y="1.4000000000000004" width="2.4" height="1.2"/></g><g transform="translate(7 19) rotate(35)" fill="#111"><rect x="-3" y="-3.0" width="6" height="1.2"/><rect x="-3" y="-0.7999999999999998" width="2.4" height="1.2"/><rect x=".6" y="-0.7999999999999998" width="2.4" height="1.2"/><rect x="-3" y="1.4000000000000004" width="6" height="1.2"/></g><g transform="translate(29 19) rotate(-35)" fill="#111"><rect x="-3" y="-3.0" width="2.4" height="1.2"/><rect x=".6" y="-3.0" width="2.4" height="1.2"/><rect x="-3" y="-0.7999999999999998" width="2.4" height="1.2"/><rect x=".6" y="-0.7999999999999998" width="2.4" height="1.2"/><rect x="-3" y="1.4000000000000004" width="2.4" height="1.2"/><rect x=".6" y="1.4000000000000004" width="2.4" height="1.2"/></g><circle cx="31" cy="4" r="0"/></g></svg></a>
-<nav class="nav" aria-label="바로가기"><a href="#cats">카테고리</a><a href="#note">시세 안내</a><a href="https://www.lego.com/ko-kr" target="_blank" rel="noopener">레고 공식 ↗</a></nav></div></header>
+<nav class="nav" aria-label="바로가기"><a href="#dogam">레고 도감</a><a href="#cats">카테고리</a><a href="#note">시세 안내</a><a href="https://www.lego.com/ko-kr" target="_blank" rel="noopener">레고 공식 ↗</a></nav></div></header>
 <section class="hero" id="top"><div class="wrap">
 <h1>같은 레고, <b>새것</b>과 <b>중고</b>는<br>얼마나 다를까요?</h1>
 <p class="sub">제품명이나 제품 번호로 찾고, 새 제품 구매처와 중고 거래 사이트로 바로 이동해요.</p>
@@ -219,6 +294,45 @@ main{padding:24px 0 48px}
 <div class="grid" id="grid" aria-busy="true"><div class="sk"><i style="height:12px;width:40%"></i><i style="height:20px;width:85%"></i><i style="height:56px"></i><i style="height:38px"></i><i style="height:38px"></i></div><div class="sk"><i style="height:12px;width:40%"></i><i style="height:20px;width:85%"></i><i style="height:56px"></i><i style="height:38px"></i><i style="height:38px"></i></div><div class="sk"><i style="height:12px;width:40%"></i><i style="height:20px;width:85%"></i><i style="height:56px"></i><i style="height:38px"></i><i style="height:38px"></i></div><div class="sk"><i style="height:12px;width:40%"></i><i style="height:20px;width:85%"></i><i style="height:56px"></i><i style="height:38px"></i><i style="height:38px"></i></div><div class="sk"><i style="height:12px;width:40%"></i><i style="height:20px;width:85%"></i><i style="height:56px"></i><i style="height:38px"></i><i style="height:38px"></i></div><div class="sk"><i style="height:12px;width:40%"></i><i style="height:20px;width:85%"></i><i style="height:56px"></i><i style="height:38px"></i><i style="height:38px"></i></div></div>
 <p class="note" id="note">2026년 10월 26일 레고 공식 홈페이지 기준이에요. 각 카테고리 전체 목록에서 구매 가능한 제품과 일시품절 제품을 넣었어요(일시품절 제품은 이름 뒤에 표시를 붙여 넣었고, 출시 예정과 장바구니 버튼이 없는 스마트 플레이 제품은 뺐어요). 다른 카테고리와 겹치는 제품은 한 곳에만 넣었고, 카테고리는 대략 인기순으로 놓았어요. 지금 803개 제품이 담겨 있어요. 판매 상태는 수시로 바뀌니 최신 상태는 각 카테고리 전체 카드의 레고 공식 버튼으로 확인하세요. UCS는 얼티밋 컬렉터 시리즈예요(스타워즈는 제 지식으로 표시해서 일부 다를 수 있어요). 가격이 없는 제품은 각 사이트에서 확인하세요. 새상품 매물 평균가은 번개장터·당근 매물 중 제목에 새제품·새상품·MISB가 들어 있는 것만 묶었고, 실제 거래가가 아니에요. 시세 그래프(스타워즈~닌자고): 3월·6월·9월 점은 지금 올라와 있는 매물을 올린 시기로 묶은 희망가 중간값이라 실제 거래가가 아니에요. 중고는 번개장터·중고나라·당근 검색 결과에서 품번이 제목에 들어간 글만 모아 평균가으로 계산했어요(부품, 호환품, 구매글은 뺐어요). 새 제품은 레고 공식가예요. 네이버 쇼핑, 쿠팡, 크림은 읽을 수 없거나 품번으로 찾을 수 없어서 아직 반영하지 못했어요.</p>
 </div></main>
+<section id="dogam" hidden aria-label="레고 도감">
+<div class="dg-hero"><div class="wrap">
+  <a class="dg-back" href="#top">← 시세 비교로 돌아가기</a>
+  <h1>레고 도감</h1>
+  <p>1949년부터 지금까지 나온 레고 세트를 테마와 연도별로 둘러보고, 가진 세트와 갖고 싶은 세트를 표시해요.</p>
+  <div class="dg-sbox">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="dgQ" type="search" placeholder="세트 이름이나 번호로 찾기 (예: 75192, Falcon)" aria-label="도감 세트 검색" autocomplete="off">
+  </div>
+  <ul class="dg-stats">
+    <li><b id="dgAll">–</b>세트</li>
+    <li><b id="dgOwn">0</b>보유</li>
+    <li><b id="dgWish">0</b>위시</li>
+    <li><b id="dgParts">0</b>보유 부품</li>
+  </ul>
+</div></div>
+<div class="dg-bar">
+  <div class="dg-chips" id="dgThemes" role="group" aria-label="도감 테마"></div>
+  <div class="dg-chips dg-subs" id="dgSubs" role="group" aria-label="하위 테마" hidden></div>
+  <div class="dg-ctl">
+    <div class="dg-seg" id="dgSeg" role="group" aria-label="보기">
+      <button type="button" data-v="all" aria-pressed="true">전체</button><button type="button" data-v="own" aria-pressed="false">보유</button><button type="button" data-v="wish" aria-pressed="false">위시</button>
+    </div>
+    <select id="dgEra" aria-label="연도"><option value="">모든 연도</option></select>
+    <select id="dgSort" aria-label="정렬">
+      <option value="new">출시일 최신순</option><option value="old">출시일 오래된순</option><option value="parts">부품 많은순</option><option value="num">세트 번호순</option><option value="name">이름순</option>
+    </select>
+    <label><input type="checkbox" id="dgGear"> 책·굿즈·기타 포함</label>
+    <span class="dg-count" id="dgCount"></span>
+  </div>
+</div>
+<div class="wrap dg-main">
+  <div id="dgGrid" class="dg-grid" aria-live="polite"></div>
+  <div id="dgStatus" class="dg-empty">도감 데이터를 불러오는 중…</div>
+  <button type="button" class="dg-more" id="dgMore" hidden>더 보기</button>
+  <p class="dg-foot">세트 정보와 사진은 Rebrickable 공개 데이터(2026년 12월 21일 기준)예요. 출시일은 연도까지만 있어서, 같은 해 안에서는 세트 번호가 큰 순서로 놓았어요. 사진은 2016년 이후 세트에만 있고, 세트 이름은 영어 원문 그대로예요.</p>
+</div>
+</section>
+<dialog id="dgDlg" aria-label="세트 상세"><button type="button" class="dg-x" id="dgX" aria-label="닫기">×</button><div id="dgDc"></div></dialog>
 <footer class="foot"><div class="wrap">외부 사이트(중고나라·번개장터·당근·네이버·쿠팡·코스트코·레고 공식)로 연결돼요. 시세는 매물 호가 기준이며 실제 거래가와 다를 수 있어요. 출시 연도·부품 수는 <a href="https://rebrickable.com" target="_blank" rel="noopener">Rebrickable</a> 카탈로그 기준이에요. 제품 사진은 Rebrickable의 세트 이미지(레고 제품 사진 저작권은 LEGO Group에 있어요)를 줄여서 사용했어요. 시세 기록은 10월 27일까지는 중앙값, 그 이후는 평균가 기준이라 이어서 비교할 때 주의하세요.</div></footer>
 <script>
 var sites={
@@ -527,5 +641,185 @@ build(BASE);
 <button class="totop" id="totop" type="button" aria-label="맨 위로 이동"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>TOP</button>
 <script>(function(){var b=document.getElementById("totop");function t(){b.classList.toggle("on",(window.pageYOffset||document.documentElement.scrollTop)>400)}window.addEventListener("scroll",t,{passive:true});t();b.onclick=function(){var r=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"})}})()</script>
 <script src="imgs.js" async onload="IMGS=window.IMGS||{};render()"></script>
+<script>
+/* 레고 도감 (Rebrickable 데이터, dogam/ 폴더) */
+(function(){
+const KO={"Star Wars":"스타워즈","Technic":"테크닉","City":"시티","Town":"타운","Creator":"크리에이터","Icons":"아이콘즈","Modular Buildings":"모듈러 빌딩","Ninjago":"닌자고","Friends":"프렌즈","Harry Potter":"해리포터","Super Heroes Marvel":"마블 슈퍼히어로","Super Heroes DC":"DC 슈퍼히어로","Disney":"디즈니","Minecraft":"마인크래프트","Super Mario":"슈퍼 마리오","Jurassic World":"쥬라기 월드","Speed Champions":"스피드 챔피언","LEGO Ideas and CUUSOO":"아이디어","Architecture":"아키텍처","Botanicals":"보태니컬","LEGO Art":"아트","Brickheadz":"브릭헤즈","Collectible Minifigures":"미니피규어 시리즈","Duplo":"듀플로","Classic":"클래식","Castle":"캐슬","Pirates":"해적","Space":"우주","Train":"기차","Bionicle":"바이오니클","Seasonal":"시즌","Promotional":"프로모션","LEGO Brand Store":"레고 스토어","Gear":"굿즈","Books":"책","Educational and Dacta":"교육","Dreamzzz":"드림즈","Monkie Kid":"몽키 키드","Nexo Knights":"넥소 나이츠","Legends of Chima":"키마","Hidden Side":"히든 사이드","Elves":"엘브즈","The LEGO Movie":"레고 무비","Dimensions":"디멘션즈","Mindstorms":"마인드스톰","Juniors":"주니어","4 Juniors":"4 주니어","Pokémon":"포켓몬","Animal Crossing":"모여봐요 동물의 숲","Sonic The Hedgehog":"소닉","The Legend of Zelda":"젤다의 전설","Indiana Jones":"인디아나 존스","The Hobbit and Lord of the Rings":"호빗·반지의 제왕","Avatar":"아바타","Fortnite":"포트나이트","One Piece":"원피스","Wednesday":"웬즈데이","Wicked":"위키드","Bluey":"블루이","Minions":"미니언즈","Despicable Me 4":"슈퍼배드 4","DOTS":"도츠","VIDIYO":"비디요","Mixels":"믹셀","Chinese Traditional Festivals":"중국 전통 명절","Editions":"에디션","Power Functions":"파워 펑션","Value Packs":"밸류 팩","Other":"기타","LEGO Exclusive":"레고 한정판","BrickLink Designer Program":"브릭링크 디자이너 프로그램","Western":"웨스턴","Vikings":"바이킹","Adventurers":"어드벤처러","Agents":"에이전트","Alpha Team":"알파 팀","Atlantis":"아틀란티스","Aquazone":"아쿠아존","Exo-Force":"엑소포스","Hero Factory":"히어로 팩토리","Racers":"레이서","Rock Raiders":"락 레이더스","Ninja":"닌자","Studios":"스튜디오","Sports":"스포츠","Cars":"카","Dinosaurs":"공룡","Dino":"다이노","Monster Fighters":"몬스터 파이터","Pharaoh's Quest":"파라오의 탐험","Power Miners":"파워 마이너","Teenage Mutant Ninja Turtles":"닌자 거북이","Ghostbusters":"고스트버스터즈","Stranger Things":"기묘한 이야기","Overwatch":"오버워치","Angry Birds":"앵그리버드","Trolls: World Tour":"트롤","Unikitty!":"유니키티","Scooby-Doo":"스쿠비 두","SpongeBob SquarePants":"스폰지밥","Fabuland":"파뷸랜드","Belville":"벨빌","Galidor":"갈리도","Time Cruisers":"타임 크루저","Model Team":"모델 팀","System":"시스템","Legoland":"레고랜드","Legoland Parks":"레고랜드 파크","Brick Sketches":"브릭 스케치","LEGO Originals":"오리지널","Cutelings":"큐틀링","Gabby's Dollhouse":"개비의 매직하우스","KPop Demon Hunters":"케이팝 데몬 헌터스","Shrek":"슈렉","Nike":"나이키","Primo":"프리모","Quatro":"쿼트로","Znap":"즈냅","Bulk Bricks":"벌크 브릭","Service Packs":"서비스 팩","Games":"게임","Make & Create":"메이크 앤 크리에이트","FIRST LEGO League":"FLL"};
+const HIDE=new Set(["Gear","Books","Other"]);
+const PICK=["Star Wars","Technic","Icons","City","Harry Potter","Super Heroes Marvel","Ninjago","Creator","LEGO Ideas and CUUSOO","Speed Champions","Modular Buildings","Architecture","Botanicals","LEGO Art","Minecraft","Super Mario","Disney","Friends","Jurassic World","Super Heroes DC","Collectible Minifigures","Brickheadz","Dreamzzz","Monkie Kid"];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BRICK='<svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="2" y="10" width="40" height="18" rx="2" fill="currentColor"/><rect x="7" y="3" width="10" height="8" rx="1.5" fill="currentColor"/><rect x="27" y="3" width="10" height="8" rx="1.5" fill="currentColor"/></svg>';
+const PAGE=60,NOW=new Date().getFullYear(),numCmp=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
+let S=[],byN={},TH={},ROOT={},kids={},rootCount={},marks={},db=null,shown=0,list=[],FIGS=null,loaded=false;
+const st={q:"",theme:0,sub:0,view:"all",era:"",sort:"new",gear:false};
+const imgCache={},imgWait={};
+
+const LS="amob-dogam-marks";
+try{marks=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){marks={}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(marks))}catch(e){}}
+function setMark(n,v){
+  if(marks[n]===v)v=null;
+  if(v)marks[n]=v;else delete marks[n];
+  saveLocal();refreshMarks(n);
+  if(db){const ref=db.doc("marks/"+n);(v?ref.set({s:v,t:Date.now()}):ref.delete()).catch(()=>{})}
+}
+(async()=>{
+  try{db=window.claude&&window.claude.use?await window.claude.use("db"):null}catch(e){db=null}
+  if(!db)return;
+  db.collection("marks").onSnapshot(snap=>{
+    if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+    const m={};snap.docs.forEach(d=>{const x=d.data();if(x&&(x.s==="own"||x.s==="wish"))m[d.id]=x.s});
+    for(const k in marks)if(!(k in m)){m[k]=marks[k];db.doc("marks/"+k).set({s:marks[k],t:Date.now()}).catch(()=>{})}
+    marks=m;saveLocal();if(S.length){if(st.view!=="all")apply();else refreshMarks()}
+  },()=>{});
+})();
+
+function tname(id){const t=TH[id];return t?(KO[t.n]||t.n):""}
+function stats(){
+  let o=0,w=0,p=0;
+  for(const k in marks){if(marks[k]==="own"){o++;p+=byN[k]?byN[k][4]:0}else w++}
+  $("dgOwn").textContent=o.toLocaleString();$("dgWish").textContent=w.toLocaleString();$("dgParts").textContent=p.toLocaleString();
+}
+function pic(y,n){return `<div class="dg-pic" data-y="${y}" data-n="${esc(n)}"><div class="dg-nop">${BRICK}<span>${byN[n]&&byN[n][5]?"사진 불러오는 중":"사진 없음"}</span></div></div>`}
+function loadYear(y){
+  if(imgCache[y])return Promise.resolve(imgCache[y]);
+  if(!imgWait[y])imgWait[y]=fetch(`dogam/img/${y}.json`).then(r=>r.ok?r.json():{}).catch(()=>({})).then(m=>imgCache[y]=m);
+  return imgWait[y];
+}
+function fill(root){
+  root.querySelectorAll(".dg-pic[data-n]:not([data-done])").forEach(p=>{
+    const n=p.dataset.n,r=byN[n];p.dataset.done=1;
+    if(!r||!r[5])return;
+    loadYear(r[2]).then(m=>{
+      const b=m[n],s=p.querySelector("span");
+      if(!b){if(s)s.textContent="사진 없음";return}
+      const im=new Image();im.alt="";im.decoding="async";im.src="data:image/webp;base64,"+b;p.replaceChildren(im);
+    });
+  });
+}
+function card(r){
+  const m=marks[r[0]];
+  return `<button type="button" class="dg-card" data-n="${esc(r[0])}">${m?`<span class="dg-tag ${m}">${m==="own"?"보유":"위시"}</span>`:""}${r[2]>NOW?'<span class="dg-soon">출시 예정</span>':""}${pic(r[2],r[0])}<span class="dg-meta"><span class="dg-num">${esc(r[0].replace(/-1$/,""))}</span><span class="dg-nm">${esc(r[1])}</span><span class="dg-sub">${r[2]} · ${esc(tname(ROOT[r[3]]))}${r[4]?` · ${r[4].toLocaleString()}pcs`:""}</span></span></button>`;
+}
+function refreshMarks(n){
+  document.querySelectorAll(n?`.dg-card[data-n="${CSS.escape(n)}"]`:".dg-card").forEach(c=>{
+    const m=marks[c.dataset.n];let t=c.querySelector(".dg-tag");
+    if(!m){if(t)t.remove();return}
+    if(!t){t=document.createElement("span");c.prepend(t)}
+    t.className="dg-tag "+m;t.textContent=m==="own"?"보유":"위시";
+  });
+  if(n&&$("dgDlg").open&&$("dgDlg").dataset.n===n)acts(n);
+  stats();
+}
+function isUnder(id,anc){while(id){if(id===anc)return true;id=TH[id]?TH[id].p:0}return false}
+function apply(){
+  const q=st.q.trim().toLowerCase(),qs=q.replace(/-1$/,"");
+  const [y0,y1]=st.era?st.era.split("-").map(Number):[0,9999];
+  list=S.filter(r=>{
+    if(st.view!=="all"&&marks[r[0]]!==st.view)return false;
+    const rt=ROOT[r[3]];
+    if(st.theme&&rt!==st.theme)return false;
+    if(st.sub&&!isUnder(r[3],st.sub))return false;
+    if(!st.gear&&!st.theme&&st.view==="all"&&TH[rt]&&HIDE.has(TH[rt].n))return false;
+    if(r[2]<y0||r[2]>y1)return false;
+    if(q&&!(r[0].toLowerCase().startsWith(qs)||r[1].toLowerCase().includes(q)||tname(r[3]).toLowerCase().includes(q)||tname(ROOT[r[3]]).toLowerCase().includes(q)))return false;
+    return true;
+  });
+  const so=st.sort;
+  if(so==="old")list.sort((a,b)=>a[2]-b[2]||numCmp(a[0],b[0]));
+  else if(so==="parts")list.sort((a,b)=>b[4]-a[4]||b[2]-a[2]);
+  else if(so==="num")list.sort((a,b)=>numCmp(a[0],b[0]));
+  else if(so==="name")list.sort((a,b)=>a[1].localeCompare(b[1]));
+  else list.sort((a,b)=>b[2]-a[2]||numCmp(b[0],a[0]));
+  $("dgCount").textContent=`${list.length.toLocaleString()}개 세트`;
+  $("dgGrid").innerHTML="";shown=0;more();
+  $("dgStatus").hidden=!!list.length;
+  if(!list.length)$("dgStatus").textContent=st.view==="all"?"조건에 맞는 세트가 없어요.":(st.view==="own"?"아직 보유로 표시한 세트가 없어요. 세트를 눌러 보유를 표시해 보세요.":"아직 위시로 표시한 세트가 없어요.");
+}
+const picIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){picIO.unobserve(e.target);fill(e.target)}}),{rootMargin:"400px"});
+const moreIO=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!$("dgMore").hidden&&loaded)more()},{rootMargin:"600px"});
+function more(){
+  const part=list.slice(shown,shown+PAGE);shown+=part.length;
+  const tmp=document.createElement("div");tmp.innerHTML=part.map(card).join("");
+  const nodes=[...tmp.children];$("dgGrid").append(...nodes);
+  nodes.forEach(n=>picIO.observe(n));
+  $("dgMore").hidden=shown>=list.length;
+  $("dgMore").textContent=`더 보기 (${(list.length-shown).toLocaleString()}개 남음)`;
+}
+function chips(){
+  const tops=Object.keys(rootCount).map(Number).filter(id=>st.gear||!HIDE.has(TH[id].n)).sort((a,b)=>{const x=PICK.indexOf(TH[a].n),y=PICK.indexOf(TH[b].n);return (x<0?99:x)-(y<0?99:y)||rootCount[b]-rootCount[a]});
+  $("dgThemes").innerHTML=`<button type="button" class="dg-chip" data-t="0" aria-pressed="${!st.theme}">전체 테마</button>`+tops.map(id=>`<button type="button" class="dg-chip" data-t="${id}" aria-pressed="${st.theme===id}">${esc(tname(id))}<small>${rootCount[id].toLocaleString()}</small></button>`).join("");
+  const ks=kids[st.theme]||[];
+  $("dgSubs").hidden=!st.theme||!ks.length;
+  if(st.theme&&ks.length){
+    const cnt={};S.forEach(r=>{if(ROOT[r[3]]===st.theme){let id=r[3];while(id&&TH[id].p!==st.theme)id=TH[id].p;if(id)cnt[id]=(cnt[id]||0)+1}});
+    $("dgSubs").innerHTML=`<button type="button" class="dg-chip" data-s="0" aria-pressed="${!st.sub}">${esc(tname(st.theme))} 전체</button>`+ks.filter(k=>cnt[k]).sort((a,b)=>cnt[b]-cnt[a]).map(k=>`<button type="button" class="dg-chip" data-s="${k}" aria-pressed="${st.sub===k}">${esc(tname(k))}<small>${cnt[k]}</small></button>`).join("");
+  }
+}
+function acts(n){
+  const m=marks[n];
+  $("dgDc").querySelector(".dg-acts").innerHTML=`<button type="button" class="o" aria-pressed="${m==="own"}">${m==="own"?"✓ 보유 중":"보유 표시"}</button><button type="button" class="w" aria-pressed="${m==="wish"}">${m==="wish"?"★ 위시":"위시에 추가"}</button>`;
+}
+async function openSet(n){
+  const r=byN[n];if(!r)return;
+  const path=[];let id=r[3];while(id){path.unshift(tname(id));id=TH[id].p}
+  const base=n.replace(/-1$/,"");
+  $("dgDlg").dataset.n=n;
+  $("dgDc").innerHTML=`<div class="dg-dg">${pic(r[2],n)}<div class="dg-body"><span class="dg-num">${esc(n)}</span><h2>${esc(r[1])}</h2>
+  <dl class="dg-facts"><dt>출시</dt><dd>${r[2]}년${r[2]>NOW?" (출시 예정)":""}</dd><dt>테마</dt><dd>${esc(path.join(" › "))}</dd><dt>부품</dt><dd>${r[4].toLocaleString()}개</dd><dt>미니피규어</dt><dd>${r[6]?r[6]+"개":"없음"}</dd></dl>
+  <div class="dg-acts"></div>
+  <div class="dg-links"><a href="https://rebrickable.com/sets/${encodeURIComponent(n)}/" target="_blank" rel="noopener">Rebrickable</a><a href="https://www.bricklink.com/v2/catalog/catalogitem.page?S=${encodeURIComponent(n)}" target="_blank" rel="noopener">BrickLink 시세</a><a href="https://www.lego.com/ko-kr/search?q=${encodeURIComponent(base)}" target="_blank" rel="noopener">레고 공식몰</a></div>
+  <ul class="dg-figs" id="dgFigs"></ul></div></div>`;
+  acts(n);fill($("dgDc"));
+  if(!$("dgDlg").open)$("dgDlg").showModal();
+  if(r[6]){
+    $("dgFigs").innerHTML='<li><span>미니피규어 목록 불러오는 중…</span></li>';
+    if(!FIGS)FIGS=await fetch("dogam/figs.json").then(x=>x.json()).catch(()=>null);
+    if($("dgDlg").dataset.n!==n)return;
+    const fl=FIGS&&FIGS.sets[n]||[];
+    $("dgFigs").innerHTML=fl.map(([f,q])=>`<li><span>${esc(FIGS.names[f]?FIGS.names[f][0]:f)}</span><span class="q">×${q}</span></li>`).join("");
+  }
+}
+async function load(){
+  if(loaded||load.busy)return;load.busy=true;
+  let txt;
+  try{
+    const res=await fetch("dogam/sets.json");if(!res.ok)throw 0;
+    const total=1650000,rd=res.body.getReader(),ch=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$("dgStatus").textContent=`도감 데이터를 불러오는 중… ${Math.min(99,Math.round(got/total*100))}%`}
+    txt=new TextDecoder().decode(await new Blob(ch).arrayBuffer());
+  }catch(e){$("dgStatus").textContent="도감 데이터를 불러오지 못했어요. 새로고침해 주세요.";load.busy=false;return}
+  const D=JSON.parse(txt);
+  D.themes.forEach(([id,n,p])=>{TH[id]={n,p};if(p)(kids[p]=kids[p]||[]).push(id)});
+  for(const id in TH){let r=+id;while(TH[r].p)r=TH[r].p;ROOT[id]=r}
+  S=D.sets;S.forEach(r=>{byN[r[0]]=r;rootCount[ROOT[r[3]]]=(rootCount[ROOT[r[3]]]||0)+1});
+  $("dgAll").textContent=S.length.toLocaleString();
+  let maxY=0;S.forEach(r=>{if(r[2]>maxY)maxY=r[2]});
+  let opts="";for(let d=Math.floor(maxY/10)*10;d>=1940;d-=10)opts+=`<option value="${d}-${d+9}">${d}년대</option>`;
+  let rec="";for(let y=maxY;y>=maxY-11;y--)rec+=`<option value="${y}-${y}">${y}년${y>NOW?" (출시 예정)":""}</option>`;
+  $("dgEra").innerHTML=`<option value="">모든 연도</option><optgroup label="연도">${rec}</optgroup><optgroup label="연대">${opts}</optgroup>`;
+  loaded=true;stats();chips();apply();moreIO.observe($("dgMore"));
+}
+function route(){
+  const on=location.hash==="#dogam";
+  $("dogam").hidden=!on;document.body.classList.toggle("dg-on",on);
+  if(on){window.scrollTo(0,0);load()}
+}
+$("dgQ").addEventListener("input",e=>{st.q=e.target.value;clearTimeout(route.t);route.t=setTimeout(()=>loaded&&apply(),150)});
+$("dgThemes").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;st.theme=+b.dataset.t;st.sub=0;chips();apply()});
+$("dgSubs").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;st.sub=+b.dataset.s;chips();apply()});
+$("dgSeg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;st.view=b.dataset.v;$("dgSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(loaded)apply()});
+$("dgEra").addEventListener("change",e=>{st.era=e.target.value;apply()});
+$("dgSort").addEventListener("change",e=>{st.sort=e.target.value;apply()});
+$("dgGear").addEventListener("change",e=>{st.gear=e.target.checked;if(!st.gear&&TH[st.theme]&&HIDE.has(TH[st.theme].n)){st.theme=0;st.sub=0}chips();apply()});
+$("dgMore").addEventListener("click",more);
+$("dgGrid").addEventListener("click",e=>{const c=e.target.closest(".dg-card");if(c)openSet(c.dataset.n)});
+$("dgDc").addEventListener("click",e=>{const n=$("dgDlg").dataset.n;if(e.target.closest(".o"))setMark(n,"own");else if(e.target.closest(".w"))setMark(n,"wish")});
+$("dgX").addEventListener("click",()=>$("dgDlg").close());
+$("dgDlg").addEventListener("click",e=>{if(e.target===$("dgDlg"))$("dgDlg").close()});
+addEventListener("hashchange",route);route();
+})();
+</script>
 </body>
 </html>
